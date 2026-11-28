@@ -1,0 +1,27 @@
+esphome:
+  name: t9602-example
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+external_components:
+  - source:
+      type: local
+      path: components
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+sensor:
+  - platform: t9602
+    address: 0x28
+    update_interval: 60s
+    temperature:
+      name: Temperature
+    humidity:
+      name: Humidity
